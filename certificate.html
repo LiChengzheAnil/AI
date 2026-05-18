@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+@page { margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  width: 756px;
+  height: 1008px;
+  font-family: "WenQuanYi Micro Hei", "Droid Sans Fallback", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(180deg, #051a4a 0%, #0a3378 20%, #0e4a9a 50%, #0b3b80 75%, #061f55 100%);
+  position: relative;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.bg-pattern {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(ellipse at 10% 30%, rgba(30,80,180,0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 20%, rgba(30,80,180,0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(10,40,100,0.5) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.skyline {
+  position: absolute;
+  bottom: 28px;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(0deg, rgba(5,20,60,0.95) 0%, rgba(10,40,100,0.4) 50%, transparent 100%);
+}
+
+.header-area {
+  position: relative;
+  z-index: 2;
+  padding: 8px 18px 0 18px;
+}
+
+.top-logos {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 36px;
+}
+
+.slogan {
+  text-align: center;
+  color: #ff7043;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 8px;
+  margin-top: 4px;
+  text-shadow: 0 0 15px rgba(255, 112, 67, 0.6);
+}
+
+.event-title {
+  text-align: center;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-top: 8px;
+}
+
+.marathon-line {
+  text-align: center;
+  margin-top: 4px;
+  line-height: 1.3;
+}
+
+.marathon-line .prefix {
+  color: #fff;
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+.marathon-line .year-wrap {
+  display: inline-block;
+  position: relative;
+}
+
+.marathon-line .year {
+  color: #00d4ff;
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.marathon-line .bengbu {
+  color: #ffd700;
+  font-size: 30px;
+  font-weight: bold;
+  font-style: italic;
+  letter-spacing: 4px;
+}
+
+.marathon-line .suffix {
+  color: #fff;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.date-line {
+  text-align: right;
+  color: rgba(255,255,255,0.9);
+  font-size: 16px;
+  font-weight: bold;
+  margin-right: 20px;
+  margin-top: 2px;
+}
+
+.cert-box {
+  position: relative;
+  z-index: 2;
+  background: #ffffff;
+  margin: 10px 20px 0 20px;
+  border-radius: 4px;
+  padding: 20px 24px 18px 24px;
+}
+
+.cert-main-title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: bold;
+  color: #1a1a1a;
+  letter-spacing: 10px;
+}
+
+.cert-sub-title {
+  text-align: center;
+  font-size: 9px;
+  color: #aaa;
+  letter-spacing: 4px;
+  margin-bottom: 14px;
+}
+
+.content-wrap {
+  display: flex;
+  gap: 12px;
+}
+
+.left-col {
+  flex: 0 0 255px;
+}
+
+.right-col {
+  flex: 1;
+}
+
+.field {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.field-label {
+  width: 88px;
+  flex-shrink: 0;
+}
+
+.field-label .zh {
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+}
+
+.field-label .en {
+  font-size: 7px;
+  color: #bbb;
+  display: block;
+  margin-top: -1px;
+}
+
+.field-value {
+  font-size: 18px;
+  font-weight: bold;
+  color: #1a1a1a;
+  flex: 1;
+  text-align: center;
+}
+
+.split-title {
+  text-align: center;
+  margin-bottom: 3px;
+}
+
+.split-title .zh {
+  font-size: 12px;
+  font-weight: bold;
+  color: #333;
+}
+
+.split-title .en {
+  font-size: 7px;
+  color: #bbb;
+  display: block;
+}
+
+table.splits {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+table.splits th {
+  background: #f0f0f0;
+  border: 1px solid #d8d8d8;
+  padding: 3px 4px;
+  font-weight: bold;
+  font-size: 10px;
+  color: #555;
+  text-align: center;
+  line-height: 1.3;
+}
+
+table.splits th .en {
+  font-size: 6px;
+  color: #aaa;
+  display: block;
+  font-weight: normal;
+}
+
+table.splits td {
+  border: 1px solid #d8d8d8;
+  padding: 2px 6px;
+  text-align: center;
+  font-size: 11.5px;
+  color: #333;
+  font-weight: 500;
+}
+
+table.splits tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+.half-section {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+  padding-top: 4px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.half-item {
+  flex: 1;
+}
+
+.half-item .label {
+  font-size: 10px;
+  font-weight: bold;
+  color: #555;
+}
+
+.half-item .label .en {
+  font-size: 6px;
+  color: #aaa;
+  display: block;
+  font-weight: normal;
+}
+
+.half-item .val {
+  font-size: 13px;
+  font-weight: bold;
+  color: #222;
+  margin-top: 1px;
+}
+
+.ranking-section {
+  margin-top: 14px;
+  padding-top: 8px;
+}
+
+.ranking-title {
+  font-size: 12px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 3px;
+}
+
+.ranking-title .en {
+  font-size: 6px;
+  color: #aaa;
+  display: block;
+  font-weight: normal;
+}
+
+.rank-line {
+  display: flex;
+  align-items: center;
+  margin-bottom: 3px;
+}
+
+.rank-line .rl-label {
+  font-size: 10px;
+  color: #666;
+  width: 75px;
+}
+
+.rank-line .rl-label .en {
+  font-size: 6px;
+  color: #aaa;
+  display: block;
+}
+
+.rank-line .rl-value {
+  font-size: 18px;
+  font-weight: bold;
+  color: #222;
+}
+
+.rank-line .rl-unit {
+  font-size: 12px;
+  color: #666;
+  margin-left: 3px;
+}
+
+.signature-block {
+  margin-top: 18px;
+}
+
+.signature-block .sig-label {
+  font-size: 11px;
+  color: #777;
+}
+
+.signature-block .sig-name {
+  font-size: 28px;
+  color: #333;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+.stamp {
+  position: absolute;
+  bottom: 18px;
+  right: 65px;
+  width: 85px;
+  height: 85px;
+  border: 3px solid #c0392b;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #c0392b;
+  font-weight: bold;
+  opacity: 0.65;
+  transform: rotate(-5deg);
+}
+
+.stamp .s-top {
+  font-size: 7px;
+  letter-spacing: 2px;
+  margin-bottom: 2px;
+}
+
+.stamp .s-star {
+  font-size: 14px;
+  margin-bottom: 1px;
+}
+
+.stamp .s-bottom {
+  font-size: 16px;
+  letter-spacing: 8px;
+}
+
+.bottom-bar {
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.bottom-bar .badge {
+  display: inline-block;
+  background: #b71c1c;
+  color: #ffd700;
+  font-size: 11px;
+  padding: 2px 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  border: 1px solid #d4a017;
+}
+
+.bottom-bar .sponsors {
+  font-size: 7px;
+  color: rgba(255,255,255,0.45);
+  margin-top: 2px;
+  letter-spacing: 1px;
+}
+</style>
+</head>
+<body>
+
+<div class="bg-pattern"></div>
+<div class="skyline"></div>
+
+<div class="header-area">
+  <div class="top-logos"></div>
+  <div class="slogan">淮河明珠 · 智造之城</div>
+  <div class="event-title">"奔跑江淮"城市马拉松赛（蚌埠站）</div>
+  <div class="marathon-line">
+    <span class="prefix">中国体育彩票</span>
+    <span class="year">2025</span>
+    <span class="bengbu">蚌埠</span>
+    <span class="suffix">马拉松</span>
+  </div>
+  <div class="date-line">11.2</div>
+</div>
+
+<div class="cert-box">
+  <div class="cert-main-title">成绩证书</div>
+  <div class="cert-sub-title">CERTIFICATE OF ACHIEVEMENT</div>
+
+  <div class="content-wrap">
+    <div class="left-col">
+      <div class="field">
+        <div class="field-label"><span class="zh">姓名</span><span class="en">NAME</span></div>
+        <div class="field-value">黎诚哲</div>
+      </div>
+      <div class="field">
+        <div class="field-label"><span class="zh">比赛项目</span><span class="en">EVENT</span></div>
+        <div class="field-value">马拉松</div>
+      </div>
+      <div class="field">
+        <div class="field-label"><span class="zh">参赛号码</span><span class="en">BIB NO.</span></div>
+        <div class="field-value">C3406</div>
+      </div>
+      <div class="field">
+        <div class="field-label"><span class="zh">性别</span><span class="en">GENDER</span></div>
+        <div class="field-value">女</div>
+      </div>
+      <div class="field">
+        <div class="field-label"><span class="zh">枪声成绩</span><span class="en">GUN TIME</span></div>
+        <div class="field-value">5:13:32</div>
+      </div>
+      <div class="field">
+        <div class="field-label"><span class="zh">净计时成绩</span><span class="en">NET TIME</span></div>
+        <div class="field-value">5:13:11</div>
+      </div>
+      <div class="field">
+        <div class="field-label"><span class="zh">名次</span><span class="en">POSITION</span></div>
+        <div class="field-value">538</div>
+      </div>
+
+      <div class="ranking-section">
+        <div class="ranking-title">性别排名<span class="en">GENDER PLACE</span></div>
+        <div class="rank-line">
+          <div class="rl-label">枪声成绩：<span class="en">GUN TIME</span></div>
+          <div class="rl-value">122</div>
+          <div class="rl-unit">名</div>
+        </div>
+        <div class="rank-line">
+          <div class="rl-label">净计时成绩：<span class="en">NET TIME</span></div>
+          <div class="rl-value">122</div>
+          <div class="rl-unit">名</div>
+        </div>
+      </div>
+
+      <div class="signature-block">
+        <div class="sig-label">赛事总管：</div>
+        <div class="sig-name">袁宏果</div>
+      </div>
+    </div>
+
+    <div class="right-col">
+      <div class="split-title">
+        <span class="zh">分段成绩(净计时)</span>
+        <span class="en">NET SPLIT TIME</span>
+      </div>
+      <table class="splits">
+        <thead>
+          <tr>
+            <th>分段点<span class="en">POINT</span></th>
+            <th>分段成绩<span class="en">SPLIT TIME</span></th>
+            <th>每5km用时<span class="en">LAP TIME</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>05km</td><td>0:29:16</td><td>0:29:16</td></tr>
+          <tr><td>10km</td><td>0:59:46</td><td>0:30:30</td></tr>
+          <tr><td>15km</td><td>1:31:56</td><td>0:32:10</td></tr>
+          <tr><td>20km</td><td>2:06:39</td><td>0:34:43</td></tr>
+          <tr><td>25km</td><td>2:46:13</td><td>0:39:34</td></tr>
+          <tr><td>30km</td><td>3:25:36</td><td>0:39:23</td></tr>
+          <tr><td>35km</td><td>4:07:05</td><td>0:41:29</td></tr>
+          <tr><td>40km</td><td>4:57:13</td><td>0:50:08</td></tr>
+          <tr><td>终点</td><td colspan="2">5:13:11</td></tr>
+        </tbody>
+      </table>
+
+      <div class="half-section">
+        <div class="half-item">
+          <div class="label">半程净时<span class="en">HALF NET TIME</span></div>
+          <div class="val">2:15:30</div>
+        </div>
+        <div class="half-item">
+          <div class="label">半程枪时<span class="en">HALF GUN TIME</span></div>
+          <div class="val">02:15:51</div>
+        </div>
+      </div>
+
+      <div class="ranking-section">
+        <div class="ranking-title">全部选手排名<span class="en">OVERALL PLACE</span></div>
+        <div class="rank-line">
+          <div class="rl-label">枪声成绩：<span class="en">GUN TIME</span></div>
+          <div class="rl-value">538</div>
+          <div class="rl-unit">名</div>
+        </div>
+        <div class="rank-line">
+          <div class="rl-label">净计时成绩：<span class="en">NET TIME</span></div>
+          <div class="rl-value">538</div>
+          <div class="rl-unit">名</div>
+        </div>
+      </div>
+
+      <div class="stamp">
+        <div class="s-top">蚌埠马拉松</div>
+        <div class="s-star">★</div>
+        <div class="s-bottom">组委会</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-bar">
+  <div class="badge">國 緣</div>
+  <div class="sponsors">淮河银行 · 勇闯天涯 · 农夫山泉 · 利来金合证行 · 公交集团</div>
+</div>
+
+</body>
+</html>
